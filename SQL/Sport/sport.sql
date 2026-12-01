@@ -1,3 +1,5 @@
+-- https://www.mockaroo.com/ --
+
 CREATE TABLE carte_d_identita(
   pk INT PRIMARY KEY AUTO_INCREMENT,
   numero CHAR(9),
