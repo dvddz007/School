@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="it">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Form</title>
+        <style>
+            body {
+                width: 100%;
+                height: 100dvh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+
+            #container {
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 20px;
+            }
+
+            .row {
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+                gap: 20px;
+            }
+
+            .column {
+                width: 200px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+
+            fieldset {
+                display: flex;
+                flex-direction: column;
+            }
+        </style>
+    </head>
+    <body>
+        <div id="container">
+            <div>
+                <div class="row">
+                    <div class="column">
+                        <p class="text">Cognome:</p>
+                        <input type="text"id="">
+                        <span class="error"></span>
+                    </div>
+                    <div class="column">
+                        <p class="text">Nome:</p>
+                        <input type="text"id="">
+                        <span class="error"></span>
+                    </div>
+                    <div class="column">
+                        <p class="text">Matricola:</p>
+                        <input type="text" id="">
+                        <span class="error" id="matricolaError"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        <p class="text" id="id">E-Mail:</p>
+                        <input type="text" class="" id="">
+                        <span class="error" id="emailError"></span>
+                    </div>
+                    <div class="column">
+                        <p class="text" id="id">Telefono:</p>
+                        <input type="text" class="" id="">
+                        <span class="error" id="telefonoError"></span>
+                    </div>
+                    <div class="column">
+                        <fieldset>
+                            <legend>Genere:</legend>
+                            <label>
+                                <input type="radio" name="" id="">
+                                Maschio
+                            </label>
+                            <label>
+                                <input type="radio" name="genere">
+                                Femmina
+                            </label>
+                        </fieldset>
+                        <span class="error"></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="column">
+                        <p class="text" id="id">Nazionalitá:</p>
+                        <input type="text" class="" id="">
+                        <span class="error"></span>
+                    </div>
+                    <div class="column">
+                        <p class="text" id="id">Data di nascita:</p>
+                        <input type="text" class="" id="">
+                        <span class="error"></span>
+                    </div>
+                    <div class="column">
+                        <p class="text" id="id">Luogo di nascita:</p>
+                        <input type="text" class="" id="">
+                        <span class="error"></span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <input type="button" value="SALVA">
+            </div>
+        </div>
+    </body>
+    <script>
+        /*
+            switch (errors.id) {
+                case "matricolaError":
+                    <blocco>;
+                    break;
+                case "emailError":
+                    <blocco>;
+                    break;
+                case "telefonoError":
+                    <blocco>;
+                    break;
+                default:
+                    <campo obbligatorio>;
+            }
+        */
+    </script>
+</html>
