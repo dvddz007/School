@@ -50,7 +50,7 @@
                     <label>Comune di nascita:</label>
                     <select id="cdn" name="cdn">
                         <?php
-                            cercaComuni($db);
+                            caricaComuni($db);
                         ?>
                     </select>
                 </div>
