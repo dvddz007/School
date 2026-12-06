@@ -336,7 +336,24 @@
     }
 
 
+    function arePostSet($arr): bool {
+        /*
+            Restituisce un booleano che indica se tutti i parametri post sono stati inseriti.
+        */
+        return array_all(
+            $arr,
+            // callback
+            function ($val) {
+                return isset($val);
+            }
+        );
+    }
+
     function validaPOST(string $nome, string $cognome, string $dtn, string $sesso, string $comune): bool {
+        $postArr = array($_POST["cognome"], $_POST["nome"], $_POST["dtn"], $_POST["gender"], $_POST["cdn"]);
+        if (!arePostSet($postArr)) {
+            return FALSE;
+        }
         if (trim($nome) == "" || trim($cognome) == "" ||
             trim($dtn) == "" || trim($sesso) == "" ||
             trim($comune) == "") {
@@ -348,7 +365,6 @@
         if (!validaData($dtn)) {
             return FALSE;
         }
-
         if (strtolower($sesso) != "m" && strtolower($sesso) != "f") {
             return FALSE;
         }
@@ -358,19 +374,44 @@
         return TRUE;
     }
 
-    function cercaComuni(mysqli $database): void {
+    function stampaCognome(string $cognome): string {
+        if (str_contains(trim($_POST["cognome"]), " ")) {
+            return ucfirst(strtolower(explode(" ", $_POST["cognome"])[0])) . " " .  ucfirst(strtolower(explode(" ", $_POST["cognome"])[1]));
+        } else {
+            return ucfirst(strtolower($_POST["cognome"]));
+        }
+    }
+
+    function caricaComuni(mysqli $database) {
         // Prende dalla tabella comuni le righe delle colonne "nome" e "belfiore".
         $query = "SELECT nome, belfiore FROM comuni";
         // Invio la query al server.
         $result = $database->query($query);
 
-        // Scorre le righe di $result e assegna l'array a $comune.
-        // L'assegnamento continua finché $comune non é vuota.
-        while ($comune = $result->fetch_assoc()) {
+        // Scorre le righe di $result e assegna l'array a $comuneData.
+        // L'assegnamento continua finché $comuneData non é vuota.
+        while ($comuneData = $result->fetch_assoc()) {
             // fetch_assoc() continua a prelevare i dati dalla query SQL
             // assegnando come chiave il nome della colonna
             // quando non ci sono piú righe, restituisce null.
-            echo '<option value="' . $comune["belfiore"] . '">' . $comune["nome"] . '</option>';
+            echo '<option value="' . $comuneData["belfiore"] . '">' . $comuneData["nome"] . '</option>';
+        }
+    }
+
+    function cercaNome(mysqli $database): string {
+        $result = $database->query("SELECT belfiore, nome FROM comuni");
+        while ($comuneData = $result->fetch_assoc()) {
+            if ($comuneData["belfiore"] === $_POST["cdn"]) {
+                $nome = $comuneData["nome"];
+                return $nome;
+            }
+        }
+    }
+
+    function array_all(array $array): bool {
+        foreach ($array as $value) {
+            if ($value) return TRUE;
+            return FALSE;
         }
     }
 
@@ -395,6 +436,6 @@
         . calcolaData($_POST["dtn"], $_POST["gender"])
         . $_POST["cdn"];
         $cf .= letteraControllo($cf);
-        echo strtoupper($cf);
+        return strtoupper($cf);
     }
 ?>
