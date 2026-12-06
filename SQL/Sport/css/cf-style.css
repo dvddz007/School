@@ -50,6 +50,7 @@ body {
 }
 
 .sezione:last-child {
+    background-color: #168b35;
     justify-content: center;
     color: white;
     font-size: 22px;
